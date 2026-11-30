@@ -6,6 +6,7 @@ ENV CONTEXT_PATH=/bahmni-erp-connect
 ENV WAR_DIRECTORY=/var/run/bahmni-erp-connect/bahmni-erp-connect
 ENV SERVER_OPTS="-Xms512m -Xmx1024m -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m"
 ENV DEBUG_OPTS="-agentlib:jdwp=transport=dt_socket,address=8002,server=y,suspend=n"
+
 # Used by envsubst command for replacing environment values at runtime
 RUN yum install -y gettext nc postgresql16
 
