@@ -54,8 +54,8 @@ public class SimpleFeedJobTest {
 
 
     @Test
-    public void shouldRecreateAtomFeedClientWhenProcessFeedFailsWithUnauthorized() throws FeedException {
-        doThrow(new RuntimeException("HTTP response code: 401")).when(atomFeedClient).processEvents();
+    public void shouldRecreateAtomFeedClientWhenProcessFeedFailsWithRedirection() throws FeedException {
+        doThrow(new RuntimeException("Unexpected response status 302")).when(atomFeedClient).processEvents();
 
         simpleFeedJob.processFeed(DRUG_FEED);
 
@@ -63,8 +63,8 @@ public class SimpleFeedJobTest {
     }
 
     @Test
-    public void shouldRecreateAtomFeedClientWhenProcessFailedEventsFailsWithForbidden() throws FeedException {
-        doThrow(new RuntimeException("Bad response code of 403")).when(atomFeedClient).processFailedEvents();
+    public void shouldRecreateAtomFeedClientWhenProcessFailedEventsFailsWithRedirection() throws FeedException {
+        doThrow(new RuntimeException("Unexpected response status 302")).when(atomFeedClient).processFailedEvents();
 
         simpleFeedJob.processFailedEvents(DRUG_FEED);
 
